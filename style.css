@@ -1,0 +1,188 @@
+/* ===================================
+   HEADER STYLES
+   =================================== */
+
+/* Header Background Color Change - Light Blue */
+.has-foreground-background-color {
+    background-color: #87CEFA !important;
+    /* Light blue color with !important to override default */
+}
+
+/* Bird Image set */
+.wp-block-image img {
+    position: relative;
+    top: 100px;
+}
+
+/* Menu Bar set */
+.wp-block-navigation ul,
+.wp-block-navigation ul li {
+    list-style: none;
+    padding: 0.3rem;
+    background: white;
+}
+
+.wp-block-navigation-item__label {
+    color: #79eef2;
+}
+
+/* ===================================
+   SEARCH STYLES
+   =================================== */
+
+/* Remove "Search" text (top label) */
+.wp-block-search__label {
+    display: none;
+}
+
+/* Remove border radius from input & button */
+.wp-block-search__input,
+.wp-block-search__button {
+    border-radius: 0 !important;
+}
+
+/* Add 10px padding */
+.wp-block-search__input,
+.wp-block-search__button {
+    margin: 10px;
+}
+
+/* ===================================
+   BLOG LAYOUT STYLES
+   =================================== */
+
+/* Change from 4 columns to 3 columns by overriding the width calculation */
+.wp-block-post-template.is-flex-container.is-flex-container.columns-4>li {
+    width: calc(33.33333% - .83333em) !important;
+    text-align: center;
+}
+
+/* Style post titles to be light blue with underline */
+.wp-block-post-title a {
+    color: #5bc0de !important;
+    /* Light blue color */
+    text-decoration: underline !important;
+}
+
+/* Limit display to 6 items (2 rows of 3) */
+.wp-block-post-template.is-flex-container.columns-4 .wp-block-post:nth-child(n+7) {
+    display: none;
+}
+
+/* Responsive adjustments */
+@media screen and (max-width: 992px) {
+
+    /* For tablets: 2 columns */
+    .wp-block-post-template.is-flex-container.is-flex-container.columns-4>li {
+        width: calc(50% - .625em) !important;
+    }
+
+    /* Limit to 4 items (2 rows of 2) */
+    .wp-block-post-template.is-flex-container.columns-4 .wp-block-post:nth-child(n+5) {
+        display: none;
+    }
+}
+
+@media screen and (max-width: 600px) {
+
+    /* For mobile: 1 column */
+    .wp-block-post-template.is-flex-container.is-flex-container.columns-4>li {
+        width: 100% !important;
+    }
+
+    /* Limit to 2 items (2 rows of 1) */
+    .wp-block-post-template.is-flex-container.columns-4 .wp-block-post:nth-child(n+3) {
+        display: none;
+    }
+}
+
+/* Ensure proper spacing between items */
+.wp-block-post {
+    margin-bottom: 1.5rem;
+}
+
+/* Image responsive styling */
+.wp-block-post-featured-image img {
+    width: 100%;
+    height: auto;
+    object-fit: cover;
+}
+
+/* ===================================
+   TOP SECTION (HEADER) SITE TITLE STYLES
+   =================================== */
+
+/* Hide the "My Blog" text in top section with very specific selector */
+.has-foreground-background-color header .wp-block-site-title a {
+    display: none !important;
+    font-size: 0 !important;
+    text-indent: -9999px !important;
+    color: transparent !important;
+    line-height: 0 !important;
+    height: 0 !important;
+    width: 0 !important;
+    overflow: hidden !important;
+    padding: 0 !important;
+    margin: 0 !important;
+}
+
+/* Add a favicon in place of the hidden text in top section */
+.has-foreground-background-color header .wp-block-site-title {
+    display: block !important;
+    text-align: center !important;
+    position: relative !important;
+    height: 32px !important;
+    width: 32px !important;
+    margin: 0 auto !important;
+}
+
+.has-foreground-background-color header .wp-block-site-title::before {
+    content: "" !important;
+    display: block !important;
+    width: 32px !important;
+    height: 32px !important;
+    background-image: url('https://s.w.org/favicon.ico') !important;
+    background-size: contain !important;
+    background-repeat: no-repeat !important;
+    background-position: center !important;
+    position: absolute !important;
+    top: 0 !important;
+    left: 0 !important;
+}
+
+/* ===================================
+   BOTTOM SECTION (FOOTER) STYLES
+   =================================== */
+
+/* Reset any modifications to the bottom section site title */
+.wp-block-group:not(.has-foreground-background-color) .wp-block-site-title {
+    text-align: left !important;
+    position: static !important;
+    height: auto !important;
+    width: auto !important;
+}
+
+/* Hide the favicon in bottom section */
+.wp-block-group:not(.has-foreground-background-color) .wp-block-site-title::before {
+    display: none !important;
+}
+
+/* Style for "My Blog" text in bottom section - orange color with underline */
+.wp-block-group:not(.has-foreground-background-color) .wp-block-site-title a {
+    display: inline-block !important;
+    /* Show the text in bottom section */
+    color: orange !important;
+    text-decoration: underline !important;
+    font-size: inherit !important;
+    text-indent: 0 !important;
+    position: static !important;
+    height: auto !important;
+    width: auto !important;
+    line-height: normal !important;
+    overflow: visible !important;
+}
+
+/* Style for "WordPress" text in "Proudly powered by WordPress" - red color */
+.wp-elements-dfb0a0589aeaba8192423a2728a6b6a0 a {
+    color: red !important;
+}
